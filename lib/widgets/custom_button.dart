@@ -1,28 +1,53 @@
 import 'package:flutter/material.dart';
 
-// Tombol yang dipakai ulang, label/warna/fungsinya diatur dari luar
-class ActionButton extends StatelessWidget {
+class CustomButton extends StatelessWidget {
   final String text;
   final VoidCallback onPressed;
-  final Color color;
-
-  const ActionButton({
+  final IconData? icon;
+  final bool isOutlined;
+  const CustomButton({
     super.key,
     required this.text,
     required this.onPressed,
-    required this.color,
+    this.icon,
+    this.isOutlined = false,
   });
-
   @override
   Widget build(BuildContext context) {
-    return ElevatedButton(
-      onPressed: onPressed,
-      style: ElevatedButton.styleFrom(
-        backgroundColor: color,
-        foregroundColor: Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+    final child = Row(
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        if (icon != null) ...[Icon(icon, size: 18), const SizedBox(width: 8)],
+        Text(text),
+      ],
+    );
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(14),
+    );
+    if (isOutlined) {
+      return SizedBox(
+        width: double.infinity,
+        child: OutlinedButton(
+          onPressed: onPressed,
+          style: OutlinedButton.styleFrom(
+            padding: const EdgeInsets.symmetric(vertical: 15),
+            shape: shape,
+          ),
+          child: child,
+        ),
+      );
+    }
+    return SizedBox(
+      width: double.infinity,
+      child: FilledButton(
+        onPressed: onPressed,
+        style: FilledButton.styleFrom(
+          padding: const EdgeInsets.symmetric(vertical: 15),
+          shape: shape,
+        ),
+        child: child,
       ),
-      child: Text(text),
     );
   }
 }
