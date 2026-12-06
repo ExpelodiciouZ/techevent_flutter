@@ -1,14 +1,18 @@
+
 import 'package:flutter/material.dart';
 
 import 'detail_screen.dart';
-
+import 'posts_screen.dart';
+import '../features/posts/posts_dependencies.dart';
 import '../widgets/custom_card.dart';
 
-// baris ini diaktifkan Sofil nanti pas ngisi navigasi
-// import 'detail_screen.dart';
-
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  final PostsDependencies dependencies;
+
+  const HomeScreen({
+    super.key,
+    required this.dependencies,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -22,9 +26,13 @@ class HomeScreen extends StatelessWidget {
         children: [
           const Text(
             'Katalog Event Edukasi',
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+            ),
           ),
           const SizedBox(height: 16),
+
           EventCard(
             namaEvent: 'Seminar Teknologi 2026',
             kategoriEvent: 'Seminar',
@@ -42,6 +50,7 @@ class HomeScreen extends StatelessWidget {
               );
             },
           ),
+
           EventCard(
             namaEvent: 'Workshop Flutter Dasar',
             kategoriEvent: 'Workshop',
@@ -59,6 +68,7 @@ class HomeScreen extends StatelessWidget {
               );
             },
           ),
+
           EventCard(
             namaEvent: 'Webinar Kecerdasan Buatan',
             kategoriEvent: 'Webinar',
@@ -75,6 +85,41 @@ class HomeScreen extends StatelessWidget {
                 ),
               );
             },
+          ),
+
+          const SizedBox(height: 24),
+
+          const Text(
+            'Fitur Tambahan',
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+
+          const SizedBox(height: 12),
+
+          Card(
+            child: ListTile(
+              leading: const CircleAvatar(
+                child: Icon(Icons.cloud_sync),
+              ),
+              title: const Text('API & Offline-First'),
+              subtitle: const Text(
+                'Lihat postingan, buat data, dan sinkronisasi offline.',
+              ),
+              trailing: const Icon(Icons.arrow_forward_ios),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => PostsScreen(
+                      dependencies: dependencies,
+                    ),
+                  ),
+                );
+              },
+            ),
           ),
         ],
       ),
