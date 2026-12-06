@@ -1,13 +1,26 @@
+
 import 'package:flutter/material.dart';
 
 import 'screens/home_screen.dart';
+import 'features/posts/posts_dependencies.dart';
 
-void main() {
-  runApp(const TechEventApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  final dependencies = await PostsDependencies.create();
+
+  runApp(
+    TechEventApp(dependencies: dependencies),
+  );
 }
 
 class TechEventApp extends StatelessWidget {
-  const TechEventApp({super.key});
+  final PostsDependencies dependencies;
+
+  const TechEventApp({
+    super.key,
+    required this.dependencies,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -15,10 +28,14 @@ class TechEventApp extends StatelessWidget {
       title: 'TechEvent Indonesia',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: Colors.indigo,
+        ),
         useMaterial3: true,
       ),
-      home: const HomeScreen(),
+      home: HomeScreen(
+        dependencies: dependencies,
+      ),
     );
   }
 }
